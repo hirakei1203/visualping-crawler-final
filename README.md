@@ -140,41 +140,6 @@ an instruction. It isn't one. Two things gave it away on closer inspection:
 So the header value is a real, qualified password after all — and including
 it makes the count exactly 8, matching the task's stated total.
 
-## Result — all 8 found
-
-Actual password values are intentionally omitted from this public repo (this
-was an interview exercise — other applicants may see this page). Each of the
-8 was a literal `VISUALPING{...}` match found at:
-
-```
-notes/diff-socket-socket/       (html body)
-static/js/analytics.js          (js source, "leaked" const)
-status/eu-region/                (html body)
-products/filter-gateway/         (X-Provisioning-Note HTTP header — see note above)
-wiki/detect-embed/               (html body, JS-injected-nav-only page)
-static/img/field-visit.jpg       (JPEG EXIF UserComment, UTF-16)
-static/img/whiteboard-scan.png   (image OCR)
-static/js/theme-switcher.js      (JS char-code array)
-```
-
-Only `VISUALPING{0000deadbeef0000}` is excluded — the task's own worked
-example, explicitly stated (in the *original* task instructions, not the
-site) not to be one of the eight, and it does appear verbatim on the
-homepage. (This one's fine to name here — it's explicitly not a real
-answer.)
-
-Also worth noting for completeness: three JPEGs (`field-visit.jpg`,
-`office-plants.jpg`, `team-offsite.jpg`) each carry a bare 16-hex-char
-string with no `VISUALPING{}` wrapper in their JFIF COM comment field. These
-are logged by the crawler (`binary-bare-hex`) but not counted: the literal
-string `VISUALPING` never appears in those files' bytes, so wrapping the
-bare hex is an inference, not a match of the stated pattern. Unlike the
-header case, this exclusion isn't based on any in-page claim — it's just
-that the pattern's own definition (`VISUALPING{`, 16 hex, `}`) doesn't
-match. Worth a final sanity check before you submit, but on the current
-evidence these read as decoys built to bait exactly this kind of over-eager
-reconstruction.
-
 Full machine-readable report (all visited URLs, all findings incl. excluded
 ones, content-type breakdown, errors) is generated locally as `report.json`
 by the usage command above — it's gitignored, since it contains every found
