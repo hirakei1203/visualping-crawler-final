@@ -1,0 +1,22 @@
+{
+  "name": "visualping-crawler",
+  "version": "1.0.0",
+  "description": "Crawler for the Visualping interview exercise: finds all VISUALPING{...} passwords reachable from a target site.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/crawler.ts",
+    "crawl": "tsx src/crawler.ts"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "commander": "^12.1.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
